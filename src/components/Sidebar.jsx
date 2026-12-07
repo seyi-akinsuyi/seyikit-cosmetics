@@ -9,12 +9,12 @@ const menuItems= [
 
 const Sidebar = ( ) => {
     return (
-        <aside className="bg-stone-100 p-4">
+        <aside className="bg-orange-100 p-4">
         <h2 className="text-xl font-bold">GlowKit</h2>
         <nav className="mt-4 flex gap-4 overflow-x-auto">
         {menuItems.map((item) => (
             <p key={item.id} className={`whitespace-nowrap rounded-lg px-3
-                py-2 hover:bg-stone-200 ${item.active ? "bg-stone-200" : ""}`}>{item.label}</p>
+                py-2 hover:bg-orange-200 ${item.active ? "bg-orange-200" : ""}`}>{item.label}</p>
         ))}
         </nav>
         </aside>
