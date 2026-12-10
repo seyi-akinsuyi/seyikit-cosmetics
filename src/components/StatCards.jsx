@@ -6,7 +6,7 @@ const stats = [
 
 const StatCards =( ) => {
     return (
-        <section className="flex flex-col gap-4 p-4">
+        <section className="grid gap-4 p-4 md:grid-cols-3">
             {stats.map((stat) => (
             <div key={stat.id} className="rounded-xl border border-stone-200 bg-white p-4">
             <p className="text-2xl font-bold">{stat.value}</p>

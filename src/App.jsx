@@ -10,12 +10,16 @@ const App =( ) =>{
   const [refreshKey, setRefreshKey] =useState(0);
 
   return (
-    <div className="min-h-screen bg-orange-50">
+    <div className="min-h-screen bg-orange-50 md:flex">
       <Sidebar />
-      <h1 className="px-4 pt-4 text-2xl font-bold">GlowKit Admin Dashboard</h1>
+      <main className="flex-1">
+      <h1 className="px-4 pt-4 text-2xl font-bold">SeyiKit Cosmetics Admin Dashboard</h1>
       <StatCards />
+      <div className="lg:grid lg:grid-cols-[1fr_20rem] lg:items-start">
       <ProductList refreshKey={refreshKey} />
       <AddProductForm onProductAdded={() => setRefreshKey(refreshKey + 1)} />
+      </div>
+      </main>
     </div>
   );
 };

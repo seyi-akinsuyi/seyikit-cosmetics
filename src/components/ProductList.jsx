@@ -54,11 +54,12 @@ const ProductList = ({ refreshKey } ) => {
         <section className="flex flex-col gap-4 p-4">
          {items.map((product) => (
             <div key={product.id}
-             className="rounded-xl border border-stone-200 bg-white p-4">
+             className="rounded-xl border border-stone-200 bg-white p-4 md:grid md:grid-cols-5
+             md:items-center md:gap-4">
             <img
             src={product.image}
             alt={product.name}
-            className="mb-2 h-16 w-16 rounded-lg object-cover"
+            className="mb-2 h-16 w-16 rounded-lg object-cover md:mb-0"
             />
             <p className="font-bold">{product.name}</p>
             <p className="text-sm text-stone-500">
@@ -69,7 +70,7 @@ const ProductList = ({ refreshKey } ) => {
             </p>
             <p className="text-sm text-stone-500">{product.stock} units</p>
            {editingId === product.id ? (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex gap-2 md:mt-0">
                 <input
                 type="number"
                 value={priceInput}
@@ -90,18 +91,22 @@ const ProductList = ({ refreshKey } ) => {
                 </button>
                 </div>
            ) : (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex gap-2 md:mt-0">
                 <button
                 type="button"
                 onClick={()=> setEditingId(product.id)}
-                className="rounded-lg bg-orange-100 px-3 py-1 text-sm font-bold text-orange-800"
+                className="rounded-lg bg-orange-100 px-3 py-1 text-sm font-bold text-orange-800
+                md:bg-transparent md:bg-transparent md:font-normal md:text-stone-500
+                md:hover:bg-orange-100"
                 >
                     Edit
                 </button>
                 <button
                 type="button"
                 onClick={() => handleDelete(product.id)}
-                className="rounded-lg bg-red-100 px-3 py-1 text-sm font-bold text-red-700"
+                className="rounded-lg bg-red-100 px-3 py-1 text-sm font-bold text-red-700
+                md:bg-transparent md:font-normal md:text-stone-500 md:hover:bg-red-100
+                md:hover:text-red-700"
                 >
                     Delete
                 </button>
