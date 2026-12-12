@@ -94,8 +94,8 @@ const AddProductForm = ({ onProductAdded } ) => {
              <button 
              type="button" 
              onClick={handleSubmit}
-             className="mt-6 w-full rounded-lg bg-orange-400
-             p-3 font-bold text-white">
+             className="mt-6 w-full rounded-lg bg-red-400
+             p-3 font-bold text-white hover:bg-red-500">
                 Save Product
              </button>
         </form>

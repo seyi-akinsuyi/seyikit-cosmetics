@@ -7,6 +7,7 @@ const ProductList = ({ refreshKey } ) => {
 
     const [editingId, setEditingId] =useState(null);
     const [priceInput, setPriceInput] =useState("");
+    const [error, setError] =useState(null);
 
     useEffect(() => {
         const getProducts = async ( ) => {
@@ -28,6 +29,9 @@ const ProductList = ({ refreshKey } ) => {
 
             if (response.ok) {
                 setItems(items.filter((item) => item.id !== id));
+                setError(null);
+            } else {
+                setError("Could not delete the product.Please try again");
             }
             };
          
@@ -47,11 +51,17 @@ const ProductList = ({ refreshKey } ) => {
                         item.id === id ? { ...item, price: Number(newPrice) } : item
                     )
                 );
+                setError(null);
+            } else {
+                setError("Could not update the price. Please try again.");
             }
           };
 
          return (
         <section className="flex flex-col gap-4 p-4">
+          {error && (
+            <p className="rounded-lg bg-red-100 p-3 text-sm text-red-800">{error}</p>
+          )} 
          {items.map((product) => (
             <div key={product.id}
              className="rounded-xl border border-stone-200 bg-white p-4 md:grid md:grid-cols-5
